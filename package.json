@@ -1,0 +1,40 @@
+{
+  "name": "stickbuddy",
+  "productName": "StickBuddy",
+  "version": "1.3.0",
+  "description": "A stickman that lives on top of all your apps",
+  "author": "you",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.stickbuddy.app",
+    "productName": "StickBuddy",
+    "files": ["main.js", "index.html", "renderer.js", "package.json"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": ["portable", "nsis"],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": { "artifactName": "StickBuddy.exe" },
+    "nsis": {
+      "artifactName": "StickBuddy-Setup.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "StickBuddy",
+      "uninstallDisplayName": "StickBuddy",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

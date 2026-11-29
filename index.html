@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100vw;height:100vh}
+#settings{
+  position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+  pointer-events:none; z-index:10; background:rgba(10,12,16,0.45);
+}
+#settings.open{ display:flex; pointer-events:auto; }
+.panel{
+  background:#23242e; border:2px solid #1c1c22; border-radius:16px;
+  padding:18px 22px; width:340px; max-height:92vh; overflow-y:auto;
+  box-shadow:0 25px 70px rgba(0,0,0,0.55); color:#eee;
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+.panel h2{margin:0 0 14px;font-size:20px;color:#fff;text-align:center}
+.section{margin-bottom:14px}
+.section label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:#9aa0ad;margin-bottom:8px;user-select:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:26px;height:26px;border-radius:8px;border:3px solid transparent;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.45);transition:transform .08s}
+.swatch.active{border-color:#fff;transform:scale(1.2)}
+.swatch:active{transform:scale(0.9)}
+.accs{display:flex;flex-direction:column;gap:7px}
+.grouplabel{font-size:10px;color:#888;margin:8px 0 5px;text-transform:uppercase;letter-spacing:1px}
+.accbtn{
+  background:#2d2e3a;border:2px solid #3a3b48;border-radius:10px;color:#ddd;
+  font-size:12px;padding:8px 10px;cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center
+}
+.accbtn.active{border-color:#7ecfff;color:#fff;background:#353644}
+.accbtn:active{transform:scale(0.96)}
+.kind{font-weight:700}
+.hint{font-size:10px;color:#888}
+.close{margin-top:12px;width:100%;padding:9px;background:#4a4b58;color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px}
+.close:hover{background:#5a5b68}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="settings">
+  <div class="panel">
+    <h2>StickBuddy Settings</h2>
+    <div class="section">
+      <label>Looks (skins)</label>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="section">
+      <label>Accessories</label>
+      <div class="accs" id="accs"></div>
+    </div>
+    <button class="close" id="closeSettings">Close settings</button>
+  </div>
+</div>
+<script src="renderer.js"></script>
+</body></html>
